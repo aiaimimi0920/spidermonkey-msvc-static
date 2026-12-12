@@ -1,0 +1,35 @@
+{
+  "version": "152.0.4-aistudio2api.1",
+  "source": {
+    "repository": "https://github.com/Mag1cFall/firefox",
+    "tag": "v152.0.4-aistudio2api.1",
+    "commit": "e297ff009d3b9afee0e223c02ae3271ef24d51b6",
+    "baseCommit": "d4faced9e237d6431856c0873cb035cbbc25817b",
+    "url": "https://codeload.github.com/Mag1cFall/firefox/tar.gz/e297ff009d3b9afee0e223c02ae3271ef24d51b6",
+    "sha256": "1474817dd176477271eae1931477bfc41a6701e56b699714e07b1b8649dda77b",
+    "patchAlreadyIncluded": true
+  },
+  "patch": {
+    "path": "patches/aistudio2api.patch",
+    "sha256": "356b8b0c8033721004a5a252efcc64f378ed24b9046de8a38e95e67e121cabe5"
+  },
+  "shim": {
+    "repository": "https://github.com/Mag1cFall/AIStudio2API",
+    "commit": "9b694a6b7c6439db1767a577994dfcc87a3cf588",
+    "cppSha256": "6d4aa637dc1ef65deaa9362e1c70981db2893f707f8188e61ecede12a4ec1f6b",
+    "headerSha256": "e1aec40595f61257b44d97a2e635d5665b2c99980e235f1c3112d717a67a294e"
+  },
+  "mozillaBuild": {
+    "version": "4.2.1",
+    "url": "https://ftp.mozilla.org/pub/mozilla/libraries/win32/MozillaBuildSetup-4.2.1.exe",
+    "sha256": "8ef5b3d2087e4867dc75bf19f5e62f12e917f518239415723cc70896b6f1e3d8"
+  },
+  "rust": "1.90.0",
+  "target": "x86_64-pc-windows-msvc",
+  "crt": "MD",
+  "systemLibraries": [
+    "kernel32", "ws2_32", "winmm", "psapi", "dbghelp", "ntdll", "userenv",
+    "bcrypt", "advapi32", "shell32", "ole32", "oleaut32", "uuid", "synchronization",
+    "version"
+  ]
+}

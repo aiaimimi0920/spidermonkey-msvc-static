@@ -1,0 +1,19 @@
+SpiderMonkey MSVC static distribution
+
+Mozilla and contributors: SpiderMonkey, MPL-2.0 and third-party licenses.
+Source: https://github.com/Mag1cFall/firefox
+Commit: e297ff009d3b9afee0e223c02ae3271ef24d51b6
+Tag: v152.0.4-aistudio2api.1
+Upstream identifies the base as FIREFOX_152_0_4_RELEASE.
+The source archive already incorporates patches/aistudio2api.patch.
+See LICENSE and licenses/Mozilla-third-party.html in the binary archive.
+No rights to Mozilla or Firefox trademarks are granted.
+
+AIStudio2API mozjs shim, Copyright (c) 2026 Mag1cFall, MIT.
+Source: https://github.com/Mag1cFall/AIStudio2API
+Commit: 9b694a6b7c6439db1767a577994dfcc87a3cf588
+Original files: internal/waa/mozjs/mozjs.cpp and mozjs.h.
+See licenses/AIStudio2API-MIT.txt.
+The mzGoNative callback remains owned by the final host application.
+
+Build receipt and SHA256SUMS describe the actual binary distribution.
