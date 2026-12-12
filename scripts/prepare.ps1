@@ -20,6 +20,9 @@ Get-VerifiedFile $lock.source.url $lock.source.sha256 (Join-Path $root 'source.t
 New-Item -ItemType Directory -Path (Join-Path $root 'source') -Force | Out-Null
 & "$env:SystemRoot\System32\tar.exe" -xzf (Join-Path $root 'source.tar.gz') --strip-components=1 -C (Join-Path $root 'source')
 if ($LASTEXITCODE -ne 0) { throw 'Source extraction failed.' }
+if ((Get-FileHash -LiteralPath (Join-Path $repo $lock.buildPatch.path) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $lock.buildPatch.sha256) {
+    throw 'Build compatibility patch SHA256 mismatch.'
+}
 Get-VerifiedFile $lock.mozillaBuild.url $lock.mozillaBuild.sha256 (Join-Path $root 'MozillaBuild.exe')
 $process = Start-Process -FilePath (Join-Path $root 'MozillaBuild.exe') -ArgumentList @('/S', '/D=C:\mozilla-build') -WindowStyle Hidden -Wait -PassThru
 if ($process.ExitCode -ne 0) { throw "MozillaBuild installer failed: $($process.ExitCode)" }

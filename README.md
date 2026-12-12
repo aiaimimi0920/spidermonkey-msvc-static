@@ -26,6 +26,8 @@
   修改宿主全局构造器与脚本调用栈行为。补丁原文保存在 `patches/`。
 - `source-lock.json` 固定源码 URL、提交、下载 SHA256、补丁和 shim 哈希。
   下载的是**已经包含补丁**的提交归档；构建只做反向适用性检查，不重复打补丁。
+- 另行应用并记录 `patches/msvc-full-archives.patch`：只移除 Mozilla 默认的
+  `-llvmlibthin` 归档参数，生成 Microsoft `link.exe` 可消费、不依赖构建目录的完整静态库。
 
 旧包未提供完整 `mozconfig`、`config.status` 或 configure 日志。
 因此本仓库**不声称还原了旧包的完整 configure 命令**。

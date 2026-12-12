@@ -17,6 +17,7 @@ function Assert-Hash($Path, $Expected) {
     }
 }
 Assert-Hash (Join-Path $repo $lock.patch.path) $lock.patch.sha256
+Assert-Hash (Join-Path $repo $lock.buildPatch.path) $lock.buildPatch.sha256
 Assert-Hash (Join-Path $repo 'vendor/mozjs/mozjs.cpp') $lock.shim.cppSha256
 Assert-Hash (Join-Path $repo 'vendor/mozjs/mozjs.h') $lock.shim.headerSha256
 foreach ($name in @('js_static.lib', 'jsrust.lib')) {
@@ -72,6 +73,7 @@ $receipt = [ordered]@{
     version = $lock.version
     source = $lock.source
     patch = $lock.patch
+    buildPatch = $lock.buildPatch
     shim = $lock.shim
     target = $lock.target
     crt = $lock.crt

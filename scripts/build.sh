@@ -17,6 +17,9 @@ cd "$root/source"
 
 # 固定源归档已含补丁。反向检查只验证，不再次应用或撤销补丁。
 git apply --reverse --check "$repo/patches/aistudio2api.patch"
+# Microsoft link.exe 和下游分发需要完整 archive，不能使用指向构建目录的 thin archive。
+git apply --check "$repo/patches/msvc-full-archives.patch"
+git apply "$repo/patches/msvc-full-archives.patch"
 # 由 configure 的 --enable-bootstrap 获取官方工具，不调用系统配置 bootstrap。
 clang="$(cygpath -u "$MOZBUILD_STATE_PATH")/clang/bin/clang-cl.exe"
 export CC="$(cygpath -m "$clang")"

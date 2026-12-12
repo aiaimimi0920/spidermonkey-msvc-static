@@ -13,6 +13,10 @@
     "path": "patches/aistudio2api.patch",
     "sha256": "356b8b0c8033721004a5a252efcc64f378ed24b9046de8a38e95e67e121cabe5"
   },
+  "buildPatch": {
+    "path": "patches/msvc-full-archives.patch",
+    "sha256": "42b185d184caeda2c555e6d01cb51df7546950eaec8379d8829d72f980ee9400"
+  },
   "shim": {
     "repository": "https://github.com/Mag1cFall/AIStudio2API",
     "commit": "9b694a6b7c6439db1767a577994dfcc87a3cf588",

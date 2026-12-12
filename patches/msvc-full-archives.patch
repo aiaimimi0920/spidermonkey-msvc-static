@@ -1,0 +1,12 @@
+diff --git a/build/moz.configure/toolchain.configure b/build/moz.configure/toolchain.configure
+--- a/build/moz.configure/toolchain.configure
++++ b/build/moz.configure/toolchain.configure
+@@ -3472,7 +3472,7 @@
+         if c_compiler.type == "clang-cl":
+             return namespace(
+                 names=("llvm-lib",),
+-                flags=("-llvmlibthin", "-out:$@") + extra_ar_flags,
++                flags=("-out:$@",) + extra_ar_flags,
+             )
+ 
+         names = tuple("%s%s" % (p, "ar") for p in (toolchain_prefix or ()) + ("",))
