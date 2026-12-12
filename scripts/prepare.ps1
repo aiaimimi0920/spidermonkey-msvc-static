@@ -30,6 +30,27 @@ if (-not (Test-Path -LiteralPath 'C:\mozilla-build\msys2\usr\bin\bash.exe')) {
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 if ($LASTEXITCODE -ne 0 -or -not $vs) { throw 'Visual Studio C++ toolchain is missing.' }
+$toolset = @(Get-ChildItem -LiteralPath (Join-Path $vs 'VC/Tools/MSVC') -Directory |
+    Where-Object Name -Like "$($lock.msvcToolset).*" | Sort-Object Name -Descending)
+if ($toolset.Count -eq 0) { throw 'The pinned MSVC toolset is missing.' }
+if (-not (Test-Path -LiteralPath (Join-Path $toolset[0].FullName 'atlmfc/include/atlbase.h'))) {
+    if ($env:GITHUB_ACTIONS -ne 'true') {
+        throw 'Install the matching MSVC 14.44 ATL/MFC components before building.'
+    }
+    # 只在一次性 CI runner 补齐固定工具集，不修改本地开发机的 VS。
+    $installer = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\setup.exe"
+    $install = Start-Process -FilePath $installer -ArgumentList @(
+        'modify', '--installPath', "`"$vs`"", '--quiet', '--norestart',
+        '--add', 'Microsoft.VisualStudio.Component.VC.14.44.17.14.ATL',
+        '--add', 'Microsoft.VisualStudio.Component.VC.14.44.17.14.MFC'
+    ) -WindowStyle Hidden -Wait -PassThru
+    if ($install.ExitCode -notin @(0, 3010)) {
+        throw "ATL/MFC installation failed: $($install.ExitCode)"
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $toolset[0].FullName 'atlmfc/include/atlbase.h'))) {
+        throw 'Pinned ATL headers are still missing after installation.'
+    }
+}
 $devcmd = Join-Path $vs 'Common7\Tools\VsDevCmd.bat'
 $lines = & cmd.exe /d /s /c "`"$devcmd`" -no_logo -arch=x64 -host_arch=x64 -vcvars_ver=$($lock.msvcToolset) >nul && set"
 if ($LASTEXITCODE -ne 0) { throw 'VsDevCmd failed.' }
