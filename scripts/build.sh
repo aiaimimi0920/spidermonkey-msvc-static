@@ -15,7 +15,8 @@ cd "$root/source"
 
 # 固定源归档已含补丁。反向检查只验证，不再次应用或撤销补丁。
 git apply --reverse --check "$repo/patches/aistudio2api.patch"
-python3 mach --no-interactive bootstrap --application-choice=js
+# 仅下载 Mozilla 私有构建工具，禁止 bootstrap 改系统设置或 Defender 排除项。
+python3 mach --no-interactive bootstrap --application-choice=js --no-system-changes
 
 clang="$(cygpath -u "$MOZBUILD_STATE_PATH")/clang/bin/clang-cl.exe"
 test -f "$clang"

@@ -76,7 +76,7 @@ fn main() {
     for lib in [
         "kernel32", "ws2_32", "winmm", "psapi", "dbghelp", "ntdll", "userenv",
         "bcrypt", "advapi32", "shell32", "ole32", "oleaut32", "uuid",
-        "synchronization", "version",
+        "synchronization", "version", "user32", "crypt32", "delayimp",
     ] {
         println!("cargo:rustc-link-lib=dylib={lib}");
     }
