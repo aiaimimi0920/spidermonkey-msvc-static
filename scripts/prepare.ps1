@@ -42,11 +42,12 @@ $link = (Get-Command link.exe -ErrorAction Stop).Source
 if ($link -notmatch '\\VC\\Tools\\MSVC\\') { throw 'Expected Microsoft link.exe.' }
 $env:SM_MSVC_LINK = $link.Replace('\', '/')
 $env:SM_REPO = $repo.Replace('\', '/')
+$env:MOZILLABUILD = 'C:\mozilla-build\'
 $env:RUSTUP_HOME = Join-Path $root 'rustup'
 $env:CARGO_HOME = Join-Path $root 'cargo'
 & rustup toolchain install 1.90.0 --profile minimal --target x86_64-pc-windows-msvc
 if ($LASTEXITCODE -ne 0) { throw 'Rust toolchain installation failed.' }
 $env:PATH = "$env:CARGO_HOME\bin;$env:PATH"
-& 'C:\mozilla-build\msys2\usr\bin\bash.exe' --noprofile --norc -c 'export PATH="/c/mozilla-build/msys2/usr/bin:/c/mozilla-build/bin:$PATH"; bash "$(cygpath -u "$SM_REPO")/scripts/build.sh"'
+& 'C:\mozilla-build\msys2\usr\bin\bash.exe' --noprofile --norc -c 'export PATH="/c/mozilla-build/python3:/c/mozilla-build/python3/Scripts:/c/mozilla-build/msys2/usr/bin:/c/mozilla-build/msys2/mingw64/bin:$PATH"; bash "$(cygpath -u "$SM_REPO")/scripts/build.sh"'
 if ($LASTEXITCODE -ne 0) { throw 'SpiderMonkey build failed.' }
 & (Join-Path $PSScriptRoot 'package.ps1')

@@ -15,7 +15,7 @@ cd "$root/source"
 
 # 固定源归档已含补丁。反向检查只验证，不再次应用或撤销补丁。
 git apply --reverse --check "$repo/patches/aistudio2api.patch"
-python3 mach bootstrap --application-choice=js --no-interactive
+python3 mach --no-interactive bootstrap --application-choice=js
 
 clang="$(cygpath -u "$MOZBUILD_STATE_PATH")/clang/bin/clang-cl.exe"
 test -f "$clang"
