@@ -1,5 +1,6 @@
 # 固定源码版本的 MSVC ABI release 构建；不声称还原了旧包的完整 configure 命令。
 ac_add_options --enable-project=js
+ac_add_options --enable-bootstrap
 ac_add_options --target=x86_64-pc-windows-msvc
 ac_add_options --disable-debug
 ac_add_options --enable-optimize

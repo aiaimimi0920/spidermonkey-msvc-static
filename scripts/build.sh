@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+trap 'printf "Build script failed at line %s (exit %s)\n" "$LINENO" "$?" >&2' ERR
 
 repo="$(cygpath -u "$SM_REPO")"
 root="$(cygpath -u "$SM_BUILD_ROOT")"
@@ -15,11 +16,8 @@ cd "$root/source"
 
 # 固定源归档已含补丁。反向检查只验证，不再次应用或撤销补丁。
 git apply --reverse --check "$repo/patches/aistudio2api.patch"
-# 仅下载 Mozilla 私有构建工具，禁止 bootstrap 改系统设置或 Defender 排除项。
-python3 mach --no-interactive bootstrap --application-choice=js --no-system-changes
-
+# 由 configure 的 --enable-bootstrap 获取官方工具，不调用系统配置 bootstrap。
 clang="$(cygpath -u "$MOZBUILD_STATE_PATH")/clang/bin/clang-cl.exe"
-test -f "$clang"
 export CC="$(cygpath -m "$clang")"
 export CXX="$CC"
 export HOST_CC="$CC"
@@ -28,4 +26,6 @@ export LINKER="$SM_MSVC_LINK"
 export HOST_LINKER="$SM_MSVC_LINK"
 export CFLAGS="-MD"
 export CXXFLAGS="-MD"
+python3 mach configure
+test -f "$clang"
 python3 mach build -j6
