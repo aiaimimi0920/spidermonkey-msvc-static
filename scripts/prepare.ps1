@@ -31,12 +31,15 @@ $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.e
 $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 if ($LASTEXITCODE -ne 0 -or -not $vs) { throw 'Visual Studio C++ toolchain is missing.' }
 $devcmd = Join-Path $vs 'Common7\Tools\VsDevCmd.bat'
-$lines = & cmd.exe /d /s /c "`"$devcmd`" -no_logo -arch=x64 -host_arch=x64 >nul && set"
+$lines = & cmd.exe /d /s /c "`"$devcmd`" -no_logo -arch=x64 -host_arch=x64 -vcvars_ver=$($lock.msvcToolset) >nul && set"
 if ($LASTEXITCODE -ne 0) { throw 'VsDevCmd failed.' }
 foreach ($line in $lines) {
     if ($line -match '^([^=]+)=(.*)$') {
         [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
     }
+}
+if (-not $env:VCToolsVersion.StartsWith("$($lock.msvcToolset).")) {
+    throw "Expected MSVC $($lock.msvcToolset), got $env:VCToolsVersion"
 }
 $link = (Get-Command link.exe -ErrorAction Stop).Source
 if ($link -notmatch '\\VC\\Tools\\MSVC\\') { throw 'Expected Microsoft link.exe.' }

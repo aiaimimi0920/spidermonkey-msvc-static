@@ -36,11 +36,11 @@
 ## CI 与复现
 
 GitHub Actions 使用 `windows-latest`，MozillaBuild 4.2.1、Mozilla bootstrap
-取得的 clang-cl、Rust 1.90.0 和 Microsoft `link.exe`。
+取得的 clang-cl、Rust 1.90.0 和 MSVC 14.44 的 Microsoft `link.exe`。
 源和 MozillaBuild 下载均先核对 SHA256；构建与缓存位于 `C:\sm-build`。
 Visual Studio/SDK 和实际 clang 版本记录在构建回执中，不承诺跨 runner 字节一致。
 
-在装有 Visual Studio x64 C++ 工具及 Windows SDK、Git、rustup 的独立 Windows
+在装有 Visual Studio x64 C++ 14.44 工具集及 Windows SDK、Git、rustup 的独立 Windows
 构建机，以 PowerShell 7 执行：
 
 ```powershell
@@ -49,6 +49,9 @@ $env:SM_BUILD_ROOT = 'C:\sm-build'
 ```
 
 脚本会安装 MozillaBuild 到 `C:\mozilla-build`。不要在已有工作目录上并发运行。
+固定 MSVC 14.44 是为了匹配源码所选 Mozilla Clang 20.1.8；
+较新的 MSVC 14.52 STL 要求 Clang 22，不能混用。保留 STL hardening，
+不使用关闭版本断言或关闭 hardening 的方式绕过工具链兼容检查。
 可先手动触发 workflow 验证；推送 `v*` tag 会在构建成功后发布 Release。
 
 CI 用 `cl.exe /TC /MD` 编译 `tests/smoke.c`，由 Microsoft `link.exe`

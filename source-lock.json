@@ -25,6 +25,7 @@
     "sha256": "8ef5b3d2087e4867dc75bf19f5e62f12e917f518239415723cc70896b6f1e3d8"
   },
   "rust": "1.90.0",
+  "msvcToolset": "14.44",
   "target": "x86_64-pc-windows-msvc",
   "crt": "MD",
   "systemLibraries": [
