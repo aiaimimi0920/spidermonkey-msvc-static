@@ -7,7 +7,8 @@ root="$(cygpath -u "$SM_BUILD_ROOT")"
 export MOZBUILD_STATE_PATH="$SM_BUILD_ROOT/mozbuild"
 export MOZCONFIG="$SM_REPO/config/mozconfig"
 export MACH_NO_TERMINAL=1
-export MOZ_AUTOMATION=1
+# 这是经 SHA256 校验的源归档，不是假冒带 VCS 元数据的 Mozilla CI checkout。
+unset MOZ_AUTOMATION
 export PYTHONUTF8=1
 export RUSTUP_TOOLCHAIN=1.90.0
 export RUSTFLAGS="-C target-feature=-crt-static"
@@ -26,6 +27,6 @@ export LINKER="$SM_MSVC_LINK"
 export HOST_LINKER="$SM_MSVC_LINK"
 export CFLAGS="-MD"
 export CXXFLAGS="-MD"
-python3 mach configure
+python3 mach --no-interactive configure
 test -f "$clang"
-python3 mach build -j6
+python3 mach --no-interactive build -j6
